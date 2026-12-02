@@ -1,0 +1,172 @@
+
+<div id="view"><div id="world"></div></div>
+<div id="mapfx"></div>
+
+<!-- HUD -->
+<div class="hud" id="top">
+  <div id="prog"><div id="progTxt"><span id="progBab">Bab 1 dari 16</span><span id="progPct">0% dibaca</span></div><div id="segs"></div></div>
+  <button id="sound" aria-label="Suara"><span class="eq"><i></i><i></i><i></i></span></button>
+</div>
+<div class="hud" id="nav">
+  <span class="lab">RUTE KITA</span>
+  <button class="nb" id="bOv" aria-label="Lihat seluruh peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+  <button class="nb big" id="bShip" aria-label="Ke kapal"><svg viewBox="0 0 40 34"><path d="M4 22h32l-5 8H9z" fill="#ffd27a"/><path d="M19 3v18" stroke="#f4f0ff" stroke-width="2"/><path d="M21 5l11 15H21z" fill="#f4f0ff"/><path d="M17 8L9 20h8z" fill="#f4f0ff" opacity=".75"/></svg></button>
+  <button class="nb" id="bHelp" aria-label="Panduan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+</div>
+<div id="toast"></div>
+
+<!-- panduan -->
+<div class="sheet" id="guide">
+  <h3 id="gT"></h3>
+  <p id="gP"></p>
+  <div class="row">
+    <div><div class="step" id="gS">1 / 3</div><div class="bars"><i></i><i></i><i></i></div></div>
+    <div class="btns"><button class="skip" id="gSkip">lewati</button><button class="pill primary" id="gNext">Lanjut</button></div>
+  </div>
+</div>
+<!-- penutup -->
+<div class="sheet" id="fin">
+  <h3>Sampai di mercusuar.</h3>
+  <p>Terima kasih sudah baca sampai sini, Manda. Lampunya masih menyala, dan kapal kecil ini masih di sini.</p>
+  <div class="row"><div class="btns"><button class="pill gold" id="fAgain">Baca lagi dari awal</button><button class="pill ghost" id="fClose">Lihat peta</button></div></div>
+</div>
+
+<!-- cover -->
+<div id="cover">
+  <div>
+    <div class="eyebrow fade">sebuah surat</div>
+    <h1 id="ctitle">Mercusuar</h1>
+    <div class="for fade">untuk Manda</div>
+  </div>
+  <div id="load">
+    <div id="loadwrap"><div id="pct">MENYALAKAN MERCUSUAR</div><div id="pbar"><i id="pbarI"></i></div></div>
+    <div id="choose">
+      <button class="pill primary" id="enterSound">Masuk dengan suara</button>
+      <button class="pill ghost" id="enterQuiet">tanpa suara</button>
+      <small>Pakai earphone lebih enak. Kalau HP dalam mode senyap, suaranya mungkin nggak keluar.</small>
+    </div>
+  </div>
+</div>
+
+<!-- pembaca -->
+<div id="reader" aria-hidden="true">
+  <div id="rbar"></div>
+  <button id="rclose" aria-label="Kembali ke peta"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  <div id="rfx"></div>
+  <div id="rscroll">
+    <header class="rhead">
+      <div class="remb" id="remb"></div>
+      <div class="reye" id="reye"></div>
+      <h2 class="rtitle" id="rtitle"></h2>
+      <p class="rlead" id="rlead"></p>
+      <div class="rcue">geser ke atas</div>
+    </header>
+    <div class="rbody" id="rbody"></div>
+    <footer class="rfoot" id="rfoot">
+      <div class="end">akhir bab</div>
+      <button class="pill gold" id="rnext"></button>
+      <button class="pill ghost" id="rmap">kembali ke peta</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= isi tiap bab ================= -->
+<template id="t0">
+  <p>Orang-orang mungkin bertanya, kenapa harus di sana? Kenapa tidak di tengah laut saja, yang luas dan tak bertuan? Tapi kapal itu tidak punya jawaban yang masuk akal. Yang ia tahu, di bawah cahaya itulah ia pertama kali merasa tidak tersesat. Setelah lama berlayar tanpa arah, ia akhirnya tahu ke mana harus memandang.</p>
+  <p>Mercusuar memang tidak pernah menahan kapal. Ia cuma menyala, supaya siapa pun yang lewat sampai dengan selamat, ke mana pun tujuannya.</p>
+  <p>Hanya saja, kapal yang karam itu tidak pernah benar-benar pergi. Ia diam di dasar, memandangi cahaya itu dari bawah air, dan bersyukur cahayanya masih menyala.</p>
+</template>
+<template id="t1">
+  <p>Aku masih ingat hari pertama kita ketemu. Acara Natal di GBK. Jujur, waktu itu aku sendiri sudah agak bosan ikut acara Natal. Terus kamu datang pakai bando Santa yang lampunya kelap-kelip, excited-nya kelewatan, kayak anak kecil yang baru pertama kali lihat pohon Natal. Semua hal kamu komentarin, semua hal kamu ajak foto. Sementara aku berdiri di sebelahmu setengah bosan, dan cuma bisa mikir, <em>ini anak kok lucu banget sih.</em></p>
+  <p>Entah itu cahaya panggung atau cuma perasaanku, tapi aku lihat ada percikan di atas kepalamu. Di wajahmu juga. Seperti dunia sengaja menyorot satu orang, supaya aku nggak salah lihat.</p>
+  <p>Dulu aku pernah berdoa, minta diturunkan seorang bidadari untuk menemani aku. Sejak hari itu aku bertanya sama Tuhan, hampir setiap malam:</p>
+  <blockquote>Tuhan, apakah dia orangnya?</blockquote>
+  <figure class="polaroid"><div class="ph" id="ph"><img src="foto/pertemuan_gbk.jpeg" alt="Kita berdua di GBK, malam Natal itu" width="1280" height="1280"></div><figcaption>Tinggal ini foto yang aku punya. Foto pertama kali kita ketemu.</figcaption></figure>
+</template>
+<template id="t2">
+  <p>Kadang lewat pesan, kadang telepon, kadang kebetulan kecil yang terlalu rapi untuk disebut kebetulan.</p>
+  <p>Kita nggak pernah sempurna. Ada masa kita berjarak, bertengkar, saling diam berhari-hari. Ada masa aku melihat kekuranganmu yang rasanya nggak cocok sama aku. Tapi aku bisa menerimanya, karena aku juga bukan orang tanpa cela.</p>
+  <blockquote>“Aku mengucap syukur kepada Allahku setiap kali aku mengingat kamu.”<cite>Filipi 1:3</cite></blockquote>
+</template>
+<template id="t3">
+  <p>Habis acara Natal itu, aku minta nomor WhatsApp-mu. Alasannya buat kirim foto. Padahal ya... sekalian pdkt 🤭 Sampai sekarang aku masih bangga sama alibi itu.</p>
+  <div class="chat" data-fx="chat"><div class="bub"><img src="foto/pertemuan_gbk.jpeg" alt=""><span class="meta">19.42 <span class="ticks">✓✓</span></span></div><div class="sent">foto terkirim. alibi berhasil.</div></div>
+  <p>Sejak itu kita chatan terus. Aku kirim makanan favoritmu ke tempat kerja, biar asam lambungmu nggak kumat pas lagi jaga. Terus suatu hari kamu bilang pengen punya anjing poodle, dan nggak lama datanglah Marley, poodle mini yang langsung jadi bagian dari kita.</p>
+  <p>Orang mungkin nanya, kenapa aku bisa sesayang itu sama kamu. Jujur, aku nggak punya jawaban yang rapi. Kamu cantik, iya. Tapi lebih dari itu, kehadiranmu aja udah cukup. Dengan adanya kamu, aku merasa ada. Hidupku yang tadinya hampa tiba-tiba punya isi. Kamu orang pertama yang bikin aku jatuh cinta, dan sampai sekarang aku nggak tahu kenapa harus kamu. Aku cuma tahu memang kamu.</p>
+</template>
+<template id="t4">
+  <div class="cards">
+    <div class="card"><span class="n">01 / 07</span><span class="ic" data-ic="sushi"></span><h4>Sushi</h4><p>Jawaban paling aman kalau aku mau bikin kamu senang.</p></div>
+    <div class="card"><span class="n">02 / 07</span><span class="ic" data-ic="straw"></span><h4>Strawberry</h4></div>
+    <div class="card"><span class="n">03 / 07</span><span class="ic" data-ic="dimsum"></span><h4>Dimsum mentai</h4></div>
+    <div class="card"><span class="n">04 / 07</span><span class="ic" data-ic="cookie"></span><h4>Chewy Dubai</h4></div>
+    <div class="card"><span class="n">05 / 07</span><span class="ic" data-ic="drum"></span><h4>Ayam Mak Dura</h4><p>Jangan tanya kenapa ini masuk daftar.</p></div>
+    <div class="card"><span class="n">06 / 07</span><span class="ic" data-ic="heart"></span><h4>Manja-manjamu</h4><p>Lenje-lenjemu yang cuma keluar kalau lagi sama aku. Ini yang paling aku kangenin.</p></div>
+    <div class="card"><span class="n">07 / 07</span><span class="ic" data-ic="paw"></span><h4>Marley</h4><p>Sekarang dia sama aku, dan aku jagain dia baik-baik. Kadang aku rasa dia juga kangen kamu.</p></div>
+  </div>
+  <div class="swipe">geser kartunya →</div>
+</template>
+<template id="t5">
+  <p>Kalau ada yang bertanya kenapa aku masih secinta dan sesayang ini sama kamu sampai sekarang, jawabannya tetap sama. Kamu layak dicintai. Layak diberi bunga. Layak jadi satu-satunya orang yang aku cintai.</p>
+  <p>Aku merasa jadi diriku sendiri ketika bersamamu, bukan cuma saat kita duduk berdampingan, tapi juga saat kamu nggak ada di sampingku. Aku nggak pernah menyangka bisa jadi se-mellow dan sepuitis ini. Dari kecil sampai remaja aku nggak pernah benar-benar merasakan cinta. Aku baru kenal cinta ketika mengenal kamu.</p>
+  <p data-fx="color">Terima kasih sudah mewarnai hidupku, walaupun sebenarnya aku suka warna hitam. Kamu satu-satunya <span class="warna">warna</span> yang rela aku biarkan masuk.</p>
+</template>
+<template id="t6">
+  <p>Walaupun kamu berjuta-juta kali bilang aku harus bahagia, ya bahagiaku tetap kamu.</p>
+  <p>Bukan karena aku tidak mau mencoba. Aku sudah mencoba. Tapi setiap kali aku mencari tempat untuk bahagia, kakiku selalu berhenti di tempat yang sama: <em>di dekatmu.</em></p>
+</template>
+<template id="t7">
+  <p>Aku nggak mau menulis bagian ini seolah semuanya salah keadaan. Ada salahku di sana. Suatu malam aku bertingkah nggak seharusnya. Aku jadi orang yang bukan aku, orang yang nggak kamu kenal. Apa pun yang terjadi di balik malam itu, yang kamu lihat tetap aku, dan aku yang harus bertanggung jawab.</p>
+  <p>Setelah itu kita bertengkar besar.</p>
+  <svg class="crack" viewBox="0 0 300 40" preserveAspectRatio="none"><path pathLength="1" d="M0 20 L40 18 L58 27 L88 11 L118 25 L148 7 L176 29 L206 13 L236 23 L266 9 L300 20"/></svg>
+  <p data-fx="fireworks">Lalu malam tahun baru datang. Waktu langit penuh kembang api, kamu memilih arah yang lain.</p>
+  <p>Aku nggak menyalahkanmu. Mercusuar nggak pernah berutang apa-apa pada kapal yang retak.</p>
+</template>
+<template id="t8">
+  <p>Merelakan seseorang yang kita cintai adalah proses panjang yang perlahan mengikis bahagia. Bukan karena cintaku kurang kuat, tapi karena semesta seolah tidak pernah berpihak.</p>
+  <p>Aku pernah berdoa dengan air mata yang jatuh diam-diam di malam hari. Setiap hari aku berpura-pura baik-baik saja, padahal di kepalaku namamu masih berisik. Aku mencoba mencintai orang lain, tapi nggak ada yang bisa menggantikan tempatmu. Aku mencoba membenci, tapi hatiku tetap lembut setiap kali bicara tentangmu.</p>
+  <p>Melepaskan seseorang yang kamu tahu adalah satu-satunya yang ingin kamu genggam selamanya. Aku tetap berdoa semoga kamu bahagia, <em>walau bukan denganku.</em></p>
+</template>
+<template id="t9">
+  <p>Ada perasaan yang belum sepenuhnya selesai, dan mungkin memang belum perlu selesai. Namamu masih kuselipkan di doaku, tepat sebelum kata amin. Setelah semua yang kuminta untuk diriku sendiri, selalu ada jeda kecil, dan di jeda itulah aku menaruh kamu.</p>
+  <div class="pray"><p class="pre">…dan di jeda kecil itu,</p><div class="pd"><i></i><i></i><i></i></div><p class="pname">Manda</p><p class="amen">amin.</p></div>
+  <p>Ada hal-hal yang tidak lagi bisa kuucapkan langsung kepadamu: rindu, harapan, maaf. Jadi kutitipkan semuanya di sana, di ruang sunyi yang kusebut titik-titik di ujung doa.</p>
+  <p>Aku juga sedang belajar memaafkan. Memaafkan luka-lukanya, memaafkan masa lalunya, dan memaafkan diriku sendiri atas semua yang dulu kurang kuberikan. Tapi memaafkan bukan berarti melupakan, dan bukan berarti aku berhenti sayang. Jarak kita boleh sejauh ini, tapi kamu nggak pernah benar-benar pergi dari hatiku.</p>
+  <p>Waktu boleh berjalan, tapi rasa sayangnya nggak ikut memudar. Masih ada di penutup hari, seperti lilin kecil yang sengaja nggak pernah kupadamkan.</p>
+</template>
+<template id="t10">
+  <div class="pair">
+    <div><h4>Maaf,</h4><p>karena aku pernah jadi alasan kamu kecewa. Aku nggak akan cari pembenaran untuk itu. Aku cuma mau kamu tahu, aku sudah belajar dari sana.</p></div>
+    <div><h4>Terima kasih,</h4><p>untuk sudah mengajari aku caranya mencintai. Sebelum kamu, aku nggak tahu aku bisa.</p></div>
+  </div>
+  <p>Dan terima kasih karena sampai hari ini kamu masih tanya kabarku. Mungkin buatmu itu hal kecil. Buatku, itu cahaya kecil dari mercusuar yang bilang aku belum sepenuhnya hilang.</p>
+</template>
+<template id="t11">
+  <p>Aku bilang aku sudah berdamai. Ternyata aku masih bohong sedikit.</p>
+  <p>Kadang aku berpikir, mungkin semua ini cara Tuhan menguji aku. Dulu aku yang berdoa minta kamu datang. Sekarang giliran aku yang diuji: apakah aku masih bisa sayang sama kamu dengan cara yang baik, ketika kamu nggak lagi di sampingku, dan ketika kamu sudah memilih bahagia di tempat lain.</p>
+  <p>Kalau memang ujian, aku mau lulus dengan cara yang baik. Bukan dengan marah, bukan dengan menyalahkan, bukan dengan mencari pengganti untuk menutup sepi. Aku mau tetap jadi orang yang sama dengan yang kamu temui di GBK, yang diam-diam senyum cuma karena lihat kamu excited.</p>
+  <p>Aku belajar sabar. Belajar memperbaiki diri. Belajar mencintai tanpa menuntut apa pun darimu. Kalau ada kekuranganku yang dulu bikin kamu capek, biar aku mulai dari situ.</p>
+  <blockquote>Kalau ini memang ujian, semoga aku lulus jadi orang yang lebih baik. Bukan untuk menuntut apa-apa darimu, tapi supaya kalau suatu hari kamu menoleh, kamu lihat aku masih di sini, jadi versi terbaik dari diriku.</blockquote>
+</template>
+<template id="t12">
+  <blockquote data-fx="stars">“Di antara ruang dan waktu, kau bukan milikku. Di dalam puisiku, semua bintang telah mengenali namamu.”</blockquote>
+  <p>Kalau suatu malam kamu menengadah dan merasa ada yang memperhatikanmu dari jauh, mungkin itu bintang-bintang yang sudah hafal namamu. Mungkin juga itu aku.</p>
+</template>
+<template id="t13">
+  <p>Apa pun status kita sekarang, yang satu ini tetap berlaku.</p>
+  <p>Aku nggak bisa janji hal-hal besar. Aku nggak bisa janji melewati api atau memindahkan gunung. Yang bisa kujanjikan cuma hal-hal kecil. Marley akan selalu aku jaga, dan kalau kamu kangen dia, kamu tinggal bilang. Kalau kamu butuh bantuan, aku masih di nomor yang sama.</p>
+  <p>Kalau suatu hari kamu lagi susah dan butuh seseorang, kamu tahu aku masih di sini. Bukan untuk menuntut apa-apa. Cuma supaya kamu nggak pernah merasa sendirian.</p>
+</template>
+<template id="t14">
+  <p>Kamu cinta pertamaku. Aku nggak tahu apakah aku bisa mencintai orang lain sedalam ini, dan jujur, aku nggak sedang mencari. Itu pilihanku, bukan bebanmu.</p>
+  <p>Aku menghormati pilihanmu sekarang. Tapi menghormati bukan berarti melepas. Aku menulis semua ini karena ada hal-hal yang terlalu berharga untuk kusimpan sendiri, dan kamu berhak tahu kamu masih dicintai sedalam ini.</p>
+  <p>Aku cuma mau kamu bahagia, Manda. Dan aku akan tetap di sini, mendoakanmu, menyayangimu dengan cara yang nggak bikin kamu berat. Semoga kamu dijaga sebaik yang kamu layak dapatkan. Kalau suatu hari kamu menoleh, aku mau kamu tahu: aku nggak pernah menyesal mencintaimu, dan aku belum berhenti.</p>
+  <p class="big">Dunia nggak pernah jahat sama kita. Kita cuma sempat salah jalan. Dan aku nggak pernah menyesal jalanku ketemu jalanmu.</p>
+</template>
+<template id="t15">
+  <p>Mercusuar memang nggak dibangun untuk satu kapal. Tapi buat kapal ini, cuma ada satu cahaya yang ia cari setiap kali malam turun. Ia nggak minta cahaya itu menyala untuknya saja. Ia cuma nggak mau berhenti memandangnya.</p>
+  <p>Jadi kalau suatu pagi kamu memandang air yang tenang di bawahmu, Manda, dan melihat bunga-bunga lily mengapung di sana, itu bukan tanda duka. Itu bunga untukmu, yang layak diberi bunga, dari kapal yang naik lagi ke permukaan karena cahayamu masih ia lihat sampai hari ini.</p>
+  <p class="finale" data-fx="petals">Karena kamu layak.</p>
+  <p class="sign">Dari aku, yang jadi puitis hanya karena kamu. Hehehe.</p>
+</template>
+
