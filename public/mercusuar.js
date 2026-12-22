@@ -11,20 +11,20 @@
      ========================================================= */
   var CH = [
     { t: 'Kapal yang karam', l: 'Sebuah kapal karam, tidak jauh dari mercusuar yang dulu menuntunnya.', c: ['#4a6fe0', '#101b55'], ic: 'wreck' },
-    { t: 'Natal di GBK', l: 'Funny things about you.', c: ['#2fae86', '#0f3b3c'], ic: 'tree' },
+    { t: 'Natal di GBK', l: 'Bando Santa yang kelap-kelip.', c: ['#2fae86', '#0f3b3c'], ic: 'tree' },
     { t: 'Doa yang dijawab', l: 'Setiap aku berdoa, nggak lama kamu muncul.', c: ['#8a7cf8', '#2b237a'], ic: 'bubble' },
     { t: 'Kita', l: 'Alibi kirim foto.', c: ['#2fb488', '#0d3a3a'], ic: 'phone' },
     { t: 'Hal-hal kecil', l: 'Hal-hal yang cuma aku yang tahu.', c: ['#ff9f72', '#8a2f55'], ic: 'sushi' },
     { t: 'Layak', l: 'Karena kamu layak.', c: ['#ff98bb', '#7a2a72'], ic: 'bouquet' },
     { t: 'Bahagia', l: 'Bahagiaku itu kamu.', c: ['#ff7a98', '#6e1f55'], ic: 'balloon' },
     { t: 'Jarak', l: 'Aku yang retak duluan.', c: ['#7276a8', '#202246'], ic: 'crack' },
-    { t: 'Sunyi', l: 'Mungkin inilah bentuk paling sunyi dari cinta.', c: ['#5057a8', '#14163d'], ic: 'moon' },
+    { t: 'Sunyi', l: 'Namamu masih berisik di kepalaku.', c: ['#5057a8', '#14163d'], ic: 'moon' },
     { t: 'Jeda', l: 'Titik-titik di ujung doa.', c: ['#f0a862', '#5a2a45'], ic: 'candle' },
     { t: 'Maaf dan terima kasih', l: 'Dua hal yang belum sempat kubilang dengan benar.', c: ['#ebb88f', '#6a3558'], ic: 'letter' },
     { t: 'Ujian', l: 'Mungkin ini ujian buat ngetes aku yaa.', c: ['#6474c0', '#1c2352'], ic: 'storm' },
     { t: 'Bintang', l: 'Semua bintang telah mengenali namamu.', c: ['#4247a8', '#0c0f3a'], ic: 'stars' },
     { t: 'Aman', l: 'Kamu nggak pernah sendirian.', c: ['#4bbccd', '#123a5e'], ic: 'umbrella' },
-    { t: 'Tetap', l: 'Aku nggak menulis ini untuk menuntut apa-apa.', c: ['#86cfe8', '#22507e'], ic: 'boats' },
+    { t: 'Tetap', l: 'Pintunya masih kebuka.', c: ['#86cfe8', '#22507e'], ic: 'boats' },
     { t: 'Fajar', l: 'Lampunya masih menyala.', c: ['#ffc59a', '#c0567e'], ic: 'lily' }
   ];
   var P = [[500, 3680], [250, 3470], [640, 3280], [330, 3090], [720, 2900], [280, 2710], [640, 2520], [380, 2330], [700, 2140], [300, 1950], [660, 1760], [340, 1570], [690, 1380], [330, 1190], [620, 1000], [450, 780]];
@@ -133,7 +133,9 @@
     // tanda kedalaman
     s += '<g font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="rgba(255,255,255,.28)">';
     for (i = 1; i <= 7; i++) { var yy = 600 + i * 430; s += '<path d="M972 ' + yy + ' h18" stroke="rgba(255,255,255,.28)"/><text x="964" y="' + (yy + 5) + '" text-anchor="end">−' + (i * 20) + ' M</text>'; }
-    s += '<text x="500" y="3860" text-anchor="middle">DASAR LAUT</text><text x="500" y="370" text-anchor="middle">PERMUKAAN</text></g>';
+    // label permukaan & dasar ikut skala kedalaman di tepi kanan, biar nggak numpuk sama mercusuar / tombol navigasi
+    s += '<path d="M972 600 h18" stroke="rgba(255,255,255,.28)"/><text x="964" y="605" text-anchor="end">PERMUKAAN</text>';
+    s += '<path d="M972 3800 h18" stroke="rgba(255,255,255,.28)"/><text x="964" y="3805" text-anchor="end">DASAR LAUT</text></g>';
     // mawar angin
     s += '<g transform="translate(110 3740)" opacity=".45"><circle r="34" fill="none" stroke="#fff" stroke-width="1"/><polygon points="0,-46 6,-6 0,0 -6,-6" fill="#ffd27a"/><polygon points="0,46 6,6 0,0 -6,6" fill="#fff"/><polygon points="46,0 6,6 0,0 6,-6" fill="#fff"/><polygon points="-46,0 -6,6 0,0 -6,-6" fill="#fff"/><text y="-52" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#ffd27a">U</text></g>';
     // rute
@@ -229,7 +231,7 @@
     c.y = H * c.s <= vh ? H / 2 : clamp(c.y, hh, H - hh);
     return c;
   }
-  function apply() { world.style.transform = 'translate3d(' + (vw / 2 - cam.x * cam.s).toFixed(2) + 'px,' + (vh / 2 - cam.y * cam.s).toFixed(2) + 'px,0) scale(' + cam.s.toFixed(4) + ')'; }
+  function apply() { world.style.transform = 'translate(' + (vw / 2 - cam.x * cam.s).toFixed(2) + 'px,' + (vh / 2 - cam.y * cam.s).toFixed(2) + 'px) scale(' + cam.s.toFixed(4) + ')'; }
   var anim = null, vel = null;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function flyTo(x, y, s, dur, cb) {

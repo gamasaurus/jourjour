@@ -15,7 +15,9 @@
   #view { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   #view:active { cursor: grabbing; }
   body.reading #view, body.reading #top, body.reading #nav { visibility: hidden; }
-  #world { position: absolute; left: 0; top: 0; width: 1000px; height: 3900px; transform-origin: 0 0; will-change: transform; }
+  /* Tanpa will-change: kalau dijadikan satu layer GPU, peta 1000x3900 (x DPR 3 di iPhone)
+     makan ratusan MB memori dan Safari iOS me-reload tab-nya. */
+  #world { position: absolute; left: 0; top: 0; width: 1000px; height: 3900px; transform-origin: 0 0; }
   #mapsvg { position: absolute; left: 0; top: 0; display: block; }
   .tw1 { animation: tw 3.2s ease-in-out infinite; } .tw2 { animation: tw 4.1s ease-in-out -1.3s infinite; } .tw3 { animation: tw 2.6s ease-in-out -2s infinite; }
   @keyframes tw { 50% { opacity: .25; } }
@@ -31,6 +33,13 @@
   .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.4s ease-in-out infinite; }
   @keyframes flick { 30% { transform: scale(1.06, .92) rotate(2deg); } 60% { transform: scale(.95, 1.07) rotate(-2deg); } }
   .twl { animation: tw 1.6s ease-in-out infinite; } .twl:nth-child(2n) { animation-delay: -.8s; } .twl:nth-child(3n) { animation-delay: -.4s; }
+  /* Di HP: 220 bintang berkedip + ombak bikin peta digambar ulang tiap frame. Dimatikan biar ringan. */
+  @media (hover: none), (max-width: 768px) {
+    #mapsvg .tw1, #mapsvg .tw2, #mapsvg .tw3, #mapsvg .wv1, #mapsvg .wv2 { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mapsvg .tw1, #mapsvg .tw2, #mapsvg .tw3, #mapsvg .wv1, #mapsvg .wv2, #mapsvg .beam, #mapsvg .float { animation: none; }
+  }
 
   /* titik bab */
   .stop { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; z-index: 3; }
