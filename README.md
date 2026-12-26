@@ -8,7 +8,7 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-- `app/markup.html`: isi halaman
-- `app/globals.css`: gaya
-- `public/mercusuar.js`: interaksi peta, reader, audio
+- `app/foto.js`: daftar foto dan kalimatnya (cuma ini yang perlu diubah buat nambah foto)
+- `app/tur.js`: ruangan 3D, TV, efek semut, kamera, suara
+- `app/Galeri.jsx`, `app/galeri.css`: cover, tombol, teks
 - `public/foto/`: foto
